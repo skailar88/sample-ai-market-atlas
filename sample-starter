@@ -1,0 +1,140 @@
+# Contributing
+
+This project values clarity, buyer relevance and verifiable evidence.
+
+## Updating the demo
+Edit `data/vendors.js` and keep IDs unique, lowercase and hyphenated. Categories must exist in the taxonomy. Each profile must include its name, primary category, short summary, primary buyer, deployment, business model, capability tags, positioning, differentiators, and open validation questions.
+
+## Research contributions (future)
+Do not mix real research with fictional records without visibly distinguishing them. Propose a data-schema upgrade with record-level evidence status, source URL and review date first. Prefer official documentation and neutral primary sources. Attribute interpretations, avoid unsupported conclusions, and disclose limitations. Never submit employer-confidential content.
+
+## Checks
+Run `node --check assets/app.js` `node tests/validate.cjs`, and `node tests/interactions.cjs`. Check search, filters, comparisons, CSV export and mobile behavior before sending a PR.
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent, open-source explorer of AI infrastructure categories, buyer needs and competitive positioning. Illustrative demo.">
+<title>AI Market Atlas — Explore AI infrastructure</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="data/vendors.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#directory">Skip to directory</a>
+<header class="top"><div class="top-inner"><a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 36 12v16L20 37 4 28V12Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 12 20 21 36 12M20 21v16M12 7l16 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>AI Market Atlas<small>Open infrastructure intelligence</small></span></a><nav aria-label="Main navigation"><a href="#taxonomy">Taxonomy</a><a href="#directory">Directory</a><a href="#methodology">Methodology</a></nav><a href="#compare" class="nav-compare">Compare <span id="nav-count">0</span></a></div></header>
+<main id="overview">
+<section class="hero wrap"><div class="hero-content"><div class="kicker"><span class="dot"></span> INDEPENDENT MARKET EXPLORER</div><h1>Make sense of the<br> AI infrastructure landscape.</h1><p>Explore the stack, understand buyer needs, and compare how companies position themselves across emerging AI markets.</p><div class="hero-actions"><a class="primary" href="#directory">Explore vendor directory <span aria-hidden="true">↗</span></a><a class="secondary" href="#taxonomy">View market taxonomy</a></div></div><div class="hero-graphic" aria-hidden="true"><div class="grid-bg"></div><svg viewBox="0 0 440 314"><g fill="none" stroke="#497b85" stroke-width="1.2"><path d="M220 154 105 65M220 154 218 42M220 154 341 72M220 154 344 244M220 154 219 270M220 154 92 238"/><path d="M105 65 218 42 341 72 344 244 219 270 92 238Z" stroke-dasharray="4 7"/><circle cx="220" cy="154" r="88" stroke-dasharray="2 6"/><circle cx="220" cy="154" r="116" opacity=".35"/></g><g fill="#123536" stroke="#6fd4c1" stroke-width="1"><circle cx="105" cy="65" r="12"/><circle cx="218" cy="42" r="12"/><circle cx="341" cy="72" r="12"/><circle cx="344" cy="244" r="12"/><circle cx="219" cy="270" r="12"/><circle cx="92" cy="238" r="12"/></g><g fill="#81e1c9"><circle cx="105" cy="65" r="4"/><circle cx="218" cy="42" r="4"/><circle cx="341" cy="72" r="4"/><circle cx="344" cy="244" r="4"/><circle cx="219" cy="270" r="4"/><circle cx="92" cy="238" r="4"/></g><path d="M220 104 264 129v50l-44 25-44-25v-50Z" fill="#173f41" stroke="#93ead6" stroke-width="1.5"/><path d="m176 129 44 26 44-26m-44 26v49m-22-87 44 25" fill="none" stroke="#93ead6" stroke-width="1.5"/><g fill="#b6cdca" font-size="10" letter-spacing="1.4" font-family="monospace" text-anchor="middle"><text x="97" y="43">BUILD</text><text x="218" y="22">CONNECT</text><text x="346" y="50">RUN</text><text x="354" y="266">OPERATE</text><text x="219" y="295">GOVERN</text><text x="82" y="260">SERVE</text></g></svg></div></section>
+<div class="wrap"><div class="notice"><span class="notice-icon">i</span><div><strong>Illustrative dataset</strong> — All vendor profiles, positioning and capabilities are fictional examples. This is a portfolio prototype, not verified research or buying advice.</div></div><div class="stats"><div><strong id="stat-vendors">—</strong><span>Sample vendors</span></div><div><strong id="stat-categories">—</strong><span>Market categories</span></div><div><strong id="stat-buyers">—</strong><span>Buyer teams</span></div><div><strong>Open</strong><span>Data & methodology</span></div></div></div>
+<section id="taxonomy" class="wrap section"><div class="section-head"><div><div class="eyebrow">THE LANDSCAPE</div><h2>Explore the infrastructure stack</h2><p>Six market categories, organized around the jobs AI infrastructure buyers need to accomplish.</p></div></div><div id="taxonomy-grid" class="taxonomy-grid"></div></section>
+<section id="directory" class="wrap section"><div class="section-head"><div><div class="eyebrow">VENDOR INTELLIGENCE</div><h2>Vendor directory</h2><p>Filter by category, buyer, and deployment model. Select up to three vendors to compare.</p></div><button id="export" class="secondary small">Export filtered CSV <span aria-hidden="true">↓</span></button></div><div class="directory-layout"><aside class="filters" aria-label="Filter vendors"><div class="filter-title"><strong>Filters</strong><button id="reset" class="text-button">Reset</button></div><label for="category">Market category</label><select id="category"><option value="">All categories</option></select><label for="buyer">Primary buyer</label><select id="buyer"><option value="">All buyers</option></select><label for="deployment">Deployment</label><select id="deployment"><option value="">All deployment models</option></select><label for="model">Business model</label><select id="model"><option value="">All business models</option></select><div class="filter-note">Explore how different go-to-market motions and infrastructure choices align with buyer needs.</div></aside><div class="directory-main"><div class="toolbar"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search vendors, capabilities, buyers…" aria-label="Search vendors"></div><label class="sort">Sort <select id="sort"><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option><option value="category">Category</option></select></label></div><div class="result-line"><span id="count" aria-live="polite"></span><span class="muted">Illustrative profiles</span></div><div id="vendor-grid" class="vendor-grid"></div></div></div></section>
+<section id="compare" class="wrap section"><div class="section-head"><div><div class="eyebrow">COMPETITIVE INTELLIGENCE</div><h2>Compare vendors</h2><p>Compare positioning, buyer, deployment and differentiators side by side. No numeric rankings or invented performance scores.</p></div><button id="clear-compare" class="secondary small">Clear selection</button></div><div id="comparison" class="comparison"></div></section>
+<section id="methodology" class="wrap section"><div class="section-head"><div><div class="eyebrow">RESEARCH APPROACH</div><h2>Methodology & limitations</h2><p>A transparent framework for evaluating an emerging category.</p></div></div><div class="method-grid"><article><span class="method-n">01 / TAXONOMY</span><h3>Start with buyer jobs</h3><p>Assign a primary category by the core problem solved, not by the buzzwords a vendor uses. Categories can overlap; secondary capabilities are captured as tags.</p></article><article><span class="method-n">02 / POSITIONING</span><h3>Compare like-for-like</h3><p>Use the primary buyer, deployment and business model as context. Record positioning and differentiation separately from factual product capabilities.</p></article><article><span class="method-n">03 / EVIDENCE</span><h3>Verify before publishing</h3><p>The current profiles are fictional. Replace examples with dated primary-source links, label analyst interpretations, and record unknowns rather than guessing.</p></article></div><div class="note">This is an independent, educational prototype. It is not affiliated with any employer or vendor and uses no proprietary or confidential data.</div></section>
+</main>
+<footer class="wrap footer"><div><strong>AI Market Atlas</strong><p>Open infrastructure intelligence · Illustrative MVP</p></div><a href="#overview">Back to top ↑</a></footer>
+<div class="compare-tray" id="tray" hidden><div><strong id="tray-count"></strong><span id="tray-names"></span></div><a class="primary small" href="#compare">Review comparison ↗</a><button id="tray-clear" class="tray-clear" aria-label="Clear comparison">×</button></div>
+<dialog id="detail" aria-labelledby="detail-title"><div id="detail-body"></div><button class="close-dialog" aria-label="Close vendor details">×</button></dialog>
+<div class="sr-only" id="status" aria-live="polite"></div>
+</body></html>
+
+MIT License
+
+Copyright (c) 2026 AI Market Atlas contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# AI Market Atlas
+
+An open-source, dependency-free static prototype for understanding the AI infrastructure market through a buyer-first product marketing lens.
+
+**Demo data only:** All 18 vendor profiles are fictional, including their positioning, capabilities, competitive differentiation, deployment and business models. The six categories and buyer jobs are an illustrative analytical framework, not a comprehensive or authoritative market classification. Do not use this demo as purchasing guidance.
+
+## Features
+- Six-category infrastructure taxonomy: frameworks, MCP and tool gateways, runtime, observability, security and governance, and inference infrastructure.
+- Search and filter fictional profiles by category, buyer, deployment and business model.
+- Compare up to three vendors on consistent PMM dimensions; inspect individual profiles; export filtered rows to CSV.
+- Transparent methodology and research limitations.
+- Responsive, accessible interface with keyboard navigation, native dialogs and no third-party dependencies.
+
+## Quick start
+Open `index.html` directly in a modern browser, or serve it locally:
+```sh
+python3 -m http.server 8000
+```
+Then visit http://localhost:8000. No package installation, API keys, account, build step or external requests are required.
+
+## Deploy for free on GitHub Pages
+1. Create a new **public** repository named `ai-market-atlas` in GitHub. Do not initialize it with a README if uploading via Git.
+2. Extract the archive and upload **the contents** of the `ai-market-atlas` directory into the root of the repository (not an extra nested directory). Alternatively, from that directory:
+   ```sh
+   git init
+   git add .
+   git commit -m "Launch AI Market Atlas MVP"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/ai-market-atlas.git
+   git push -u origin main
+   ```
+3. Open the repository's **Settings → Pages**. Under Build and deployment, select **Deploy from a branch**, set the branch to `main` and folder to `/ (root)`, then save.
+4. Wait for the Pages deployment to finish. GitHub will display the published URL, generally `https://YOUR-USERNAME.github.io/ai-market-atlas/`.
+5. Open the URL and test search, filter, vendor details and comparison. Subsequent pushes to main automatically update the site. See the [official GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+The site uses relative asset paths, so it works at a repository subpath. The included GitHub Actions workflow validates the data and JavaScript on pushes and PRs. This workflow is not the Pages deployment itself; use the Pages settings above.
+
+## Repository layout
+```
+ai-market-atlas/
+  index.html                 # Page shell, sections and accessible controls
+  assets/
+    style.css                # Responsive UI design
+    app.js                   # Directory, comparison, details and CSV export
+  data/
+    vendors.js               # Central taxonomy and fictional vendor records
+  tests/
+    validate.cjs             # Dependency-free data schema and coverage checks
+    interactions.cjs         # DOM-stub interaction smoke tests
+  .github/workflows/check.yml
+  .nojekyll                  # Serve static files unchanged
+  README.md
+  CONTRIBUTING.md
+  LICENSE
+```
+
+## Local checks
+Requires Node.js (no npm packages):
+```sh
+node --check assets/app.js
+node tests/validate.cjs
+node tests/interactions.cjs
+```
+
+## From prototype to credible public research
+1. Replace fictional records with researched companies one at a time. Remove the fictional dataset disclaimer only after all records are verified and update the page copy.
+2. Add source URLs, evidence excerpts or paraphrases, source dates, last-reviewed dates, and evidence status to the schema and visible profiles.
+3. Separate confirmed capabilities from analyst interpretations; label unavailable information as unknown.
+4. Assign each vendor a primary category based on buyer job; express adjacent market coverage through tags.
+5. Compare alternatives based on the same dimensions and avoid quantitative claims, benchmark scores, or pricing without appropriate evidence.
+6. Write an original category analysis and methodology change log; invite contributions with clear review standards.
+
+## Portfolio narrative
+This prototype demonstrates taxonomy design, competitive intelligence, positioning analysis, enterprise buyer segmentation, and product execution with AI-assisted development. The next milestone is a small, well-sourced real-vendor dataset and a published launch article explaining category boundaries.
+
+Independent educational project; no affiliation with an employer or vendor. Do not include confidential or proprietary information.
+
+## License
+MIT — see LICENSE. The sample dataset is released under the same terms.
